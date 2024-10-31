@@ -1,10 +1,9 @@
 # Table of contents
 1. [What is Map Image Service?](#what-is-map-image-service)
 2. [Quick start](Quick-Start)
-3. [How it Works](#how-it-works)
-4. [MapImage Service Settings and Customization](MapImage-Service-Settings-and-Customization)
-5. [Input Object and Settings](Input-Object-and-Settings)
-6. [How to use](How-to-use)
+3. [How it Works](How-It-Works)
+4. [Input Object and Settings](Input-Object-and-Settings)
+5. [How to use](How-to-use)
 
 # What is map image service
 

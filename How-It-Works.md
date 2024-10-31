@@ -1,5 +1,3 @@
-
-# How it Works
 The MapImage Service processes the input JSON payload to generate a static map image based on the configurations provided. Here's a step-by-step breakdown of how each component of the payload is used to create a customized map image.
 
 **Step 1: Receive and Parse the Payload**
@@ -30,11 +28,11 @@ Once all components are rendered, the service compiles the map into the specifie
 - **GIS Validation** (if applicable): If byPassGisValidation is set to true, certain validations are bypassed, allowing for more lenient geometry input.
 - **Final Output**: The map image is encoded in the specified format, often returned as a base64 string for easy embedding or retrieval.
 
-## Advanced Options
+# Advanced Options
 - **byPassGisValidation (Boolean)**: If set to true, this option allows certain validations to be bypassed, making geometry input more lenient.
 - **offset (Array of Int)**: Adjusts the X and Y coordinates for the viewport, useful for fine-tuning positioning.
 
-## Example Workflow
+# Example Workflow
 1. **Input**: User submits the payload with general map settings, geometry and additional layers, and any additional indicators.
 2. **Processing**: The MapImage Service parses and renders each layer, applies styles, adds the legend and scale bar, and outputs the final image.
 3. **Output**: The generated image is returned in the specified format, ready for display or further usage.

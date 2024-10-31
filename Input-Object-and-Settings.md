@@ -1,4 +1,3 @@
-# Input Object and Settings
 The MapImage Service accepts a range of input settings to configure the map image output. These settings are organized into several objects, each defining specific attributes, types, and default values. The general input object, along with its nested structures for additional layers and geometries, allows for a high level of customization and precision in map image generation.
 
 # General Input Settings

@@ -1,7 +1,6 @@
-# Guide to Using the MapImage Service
 The MapImage Service generates static map images based on a structured input payload, which includes various customizable settings. This guide covers how to construct an example payload and explains each setting to help you create map images tailored to your needs.
 
-## 1. Basic Setup and Payload Structure
+# 1. Basic Setup and Payload Structure
 To use the MapImage Service, create a JSON payload with specific settings. Here's a breakdown of each part of the example payload:
 
 ```json
@@ -54,7 +53,7 @@ To use the MapImage Service, create a JSON payload with specific settings. Here'
 }
 ```
 
-## 2. Configuring General Settings
+# 2. Configuring General Settings
 - `height (Int)`: Defines the image height in pixels. Default is 500.
 - `width (Int)`: Defines the image width in pixels. Default is 800.
 - `mapType (Enum)`: Background type for the map, options include:
@@ -65,7 +64,7 @@ To use the MapImage Service, create a JSON payload with specific settings. Here'
 - `padding (Percentage)`: Adds padding (e.g., 20%) between shapes and the image borders.
 - `outputFormat (String)`: Defines the format of the output image, options are "Png", "Jpg", etc.
 
-## 3. Adding Geometries with Geometry Layers
+# 3. Adding Geometries with Geometry Layers
 Use `geometryLayers` to specify shapes and style each layer independently.
 
 **Geometry Layer Structure**
@@ -101,7 +100,7 @@ Use `geometryLayers` to specify shapes and style each layer independently.
 - `excludeFromPadding (Boolean)`: When true, this layer ignores padding settings.
 - `order (Int)`: Display order of the layer.
 
-## 4. Map Indicators and Legend
+# 4. Map Indicators and Legend
 - `northIndicator (String)`: Position of the north indicator:
   - Options include `"None"`, `"TopLeft"`, `"BottomLeft"`, `"TopRight"`, `"BottomRight"`.
 - `legendBox (String)`: Position of the legend box:
@@ -109,27 +108,25 @@ Use `geometryLayers` to specify shapes and style each layer independently.
 - `scaleBar (String)`: Position of the scale bar on the image:
   - Options include `"None"`, `"TopLeft"`, `"BottomLeft"`, `"TopRight"`, `"BottomRight"`.
 
-## 5. Advanced Options
+# 5. Advanced Options
 - `byPassGisValidation (Boolean)`: Enables bypassing GIS validation for certain geometries, set to true to skip.
 - `offset (Array of Int)`: Adjusts the X and Y coordinates for the viewport, useful for fine-tuning positioning.
 
-## 6. Configuring Additional Layers
+# 6. Configuring Additional Layers
 The `additionalLayers` section allows you to enhance your map by adding extra layers beyond the main geometry layers. These layers can include additional data points, shapes, or other visual elements that improve the informational content of the map image.
 
 **Additional Layers Structure**
 ```
 "additionalLayers": [
-    "additionalLayers": [
-      {
-          "endpoint": "https://vanda-geo.miljoeportal.dk/geoserver/wms?SERVICE=WMS",
-          "name": "vanda:dvfi",
-          "style": "vanda:DVFI",
-          "cqlFilter": "",
-          "order": 1,
-          "includedLegend": true,
-          "transparency": 0
-      }
-  ]
+  {
+      "endpoint": "https://vanda-geo.miljoeportal.dk/geoserver/wms?SERVICE=WMS",
+      "name": "vanda:dvfi",
+      "style": "vanda:DVFI",
+      "cqlFilter": "",
+      "order": 1,
+      "includedLegend": true,
+      "transparency": 0
+  }
 ]
 ```
 **Properties for Each Layer**
@@ -150,12 +147,12 @@ Each layer in the `additionalLayers` array can have the following properties:
 
 - `transparency (Int)`: Defines the transparency level of the layer, where a value of 0 means fully opaque and 100 means fully transparent. The default value is 50, which allows for a balanced view of underlying layers.
 
-## 7. Send Request
+# 7. Send Request
 After preparing the JSON payload, send a `POST` request to the following URL to generate the image: `https://mapimageservice.{env}.miljoeportal.dk/api/MapImageFunc`
 
 **Example Request**
-![alt text](image.png)
+![Example Request](image.png)
 
 **Example Result**
 The result will be returned as base64:
-![alt text](image-1.png)
+![Example Result](image-1.png)
